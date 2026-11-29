@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gomi — оплата</title>
+<meta name="robots" content="noindex">
+<style>
+  body { margin:0; min-height:100vh; display:grid; place-items:center; text-align:center; padding:16px; box-sizing:border-box;
+         font:17px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; background:#fff; color:#1c1b22; }
+  @media (prefers-color-scheme: dark) { body { background:#121116; color:#ececf2; } }
+  h1 { font-size:34px; margin:0 0 8px; color:#6a5bd6; }
+  .sign { font-size:56px; line-height:1; margin-bottom:12px; }
+  p { margin:6px 0; }
+  .uz { opacity:.75; }
+  .bad { display:none; }
+  body.failed .ok { display:none; }
+  body.failed .bad { display:block; }
+</style>
+</head>
+<body>
+<main>
+  <div class="ok">
+    <div class="sign">✅</div>
+    <h1>Gomi</h1>
+    <p>Готово! Вернитесь в приложение Gomi — оно само увидит результат.</p>
+    <p class="uz">Tayyor! Gomi ilovasiga qayting — natijani u oʻzi koʻradi.</p>
+  </div>
+  <div class="bad">
+    <div class="sign">↩️</div>
+    <h1>Gomi</h1>
+    <p>Оплата не прошла, деньги не списаны. Вернитесь в Gomi и попробуйте ещё раз.</p>
+    <p class="uz">Toʻlov oʻtmadi, pul yechilmadi. Gomiga qayting va qaytadan urinib koʻring.</p>
+  </div>
+</main>
+<script>
+  // ?ok=0 или ?card=0 — оплата или привязка карты не прошла.
+  var q = new URLSearchParams(location.search);
+  if (q.get('ok') === '0' || q.get('card') === '0') document.body.className = 'failed';
+</script>
+</body>
+</html>
