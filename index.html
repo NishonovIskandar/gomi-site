@@ -104,6 +104,13 @@
   .ghost { background: var(--card); border: 1px solid var(--line); color: var(--text); }
   .soon { opacity: .7; cursor: default; }
   .soon:hover { transform: none; }
+  .bonus { display: flex; gap: 14px; align-items: center; margin-top: 18px; padding: 14px 18px; max-width: 540px; border-radius: 18px;
+    background: linear-gradient(120deg, color-mix(in srgb, #3dbe8b 18%, var(--surface)), var(--card));
+    border: 1px solid color-mix(in srgb, #3dbe8b 45%, var(--line)); text-align: left; }
+  .bonus .gift { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: #3dbe8b; color: #fff; }
+  .bonus .gift svg { width: 22px; height: 22px; }
+  .bonus b { display: block; font-size: 16px; }
+  .bonus small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.45; margin-top: 2px; }
   .note { margin-top: 14px; color: var(--muted); font-size: 13.5px; max-width: 520px; }
   .note a { color: var(--accent2); }
 
@@ -193,7 +200,7 @@
 
   @media (max-width: 960px) {
     .hero { grid-template-columns: 1fr; padding-top: 44px; text-align: center; }
-    .lead, .note { margin-inline: auto; }
+    .lead, .note, .bonus { margin-inline: auto; }
     .cta { justify-content: center; }
     .phones { height: 520px; max-width: 520px; width: 100%; margin-inline: auto; }
     .phone { width: 230px; }
@@ -264,10 +271,14 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.800 1.4-2.900-.1 0-2.900-1.100-2.900-4.200zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
           <span><small lang="uz">Tez orada</small><small lang="ru">Скоро</small>App Store</span>
         </span>
-        <a class="btn ghost" href="https://t.me/gomiuzbot" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg>
-          <span><small>Telegram</small>@gomiuzbot</span>
-        </a>
+
+      </div>
+      <div class="bonus">
+        <span class="gift" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+        <span>
+          <b><span lang="uz">Telegram orqali kiring — 35&nbsp;000 soʻm bonus</span><span lang="ru">Войдите через Telegram — 35&nbsp;000 сум бонусом</span></b>
+          <small><span lang="uz">Bonus Gomi balansiga tushadi va oʻyinga yozilishda ishlatiladi. Bitta Telegram — bitta bonus.</span><span lang="ru">Бонус приходит на баланс Gomi и тратится на запись на игры. Один Telegram — один бонус.</span></small>
+        </span>
       </div>
       <p class="note">
         <span lang="uz">Android: avval guruhga qoʻshiling, soʻng <a href="https://play.google.com/apps/testing/uz.gomi.app" target="_blank" rel="noopener">shu havolada</a> «Testerga aylanish»ni bosing va Gomiʼni Google Playʼdan oʻrnating.</span>
@@ -414,8 +425,8 @@
         </details>
         <details>
           <summary><span lang="uz">Qanday kiriladi?</span><span lang="ru">Как войти?</span></summary>
-          <p><span lang="uz">Telegram orqali — bir bosishda. iPhoneʼda Apple orqali ham kirish mumkin.</span>
-             <span lang="ru">Через Telegram — в одно нажатие. На iPhone можно войти и через Apple.</span></p>
+          <p><span lang="uz">Telegram orqali — bir bosishda. Telegram birinchi marta ulanganda Gomi balansiga 35&nbsp;000 soʻm bonus beramiz (bitta Telegram — bitta bonus). iPhoneʼda Apple orqali ham kirish mumkin, Telegramʼni keyin ulasa boʻladi.</span>
+             <span lang="ru">Через Telegram — в одно нажатие. При первом подключении Telegram дарим 35&nbsp;000 сум бонусом на баланс Gomi (один Telegram — один бонус). На iPhone можно войти и через Apple, а Telegram подключить позже.</span></p>
         </details>
         <details>
           <summary><span lang="uz">App Storeʼda qachon chiqadi?</span><span lang="ru">Когда появится в App Store?</span></summary>
@@ -437,7 +448,6 @@
           <a class="btn primary" href="https://groups.google.com/g/gomi-testers" target="_blank" rel="noopener">
             <span lang="uz">Android uchun testerga aylaning</span><span lang="ru">Стать тестировщиком на Android</span>
           </a>
-          <a class="btn ghost" href="https://t.me/gomiuzbot" target="_blank" rel="noopener">Telegram @gomiuzbot</a>
         </div>
       </div>
     </div>
