@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://gomiapp.uz/img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto:ital,wght@1,900&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0f1115;
@@ -31,7 +31,8 @@
     --glow2: rgba(229, 106, 168, .20);
     --card: rgba(23, 26, 33, .72);
     --shadow: 0 30px 80px rgba(0, 0, 0, .55);
-    --cs16: #e08a1e; --cs2: #3d4fa8; --dota: #e8402f; --ps: #2f6fe4; --tt: #1e9e63; --bil: #8e52c8; --iccup: #8a3347;
+    /* Цвета игр — как в приложении (lib/widgets/game_badge.dart). */
+    --cs16: #e08a1e; --cs2: #2b3a7e; --dota: #e8402f; --ps: #2f6fe4; --tt: #1e9e63; --bil: #8e52c8; --iccup: #6b2737;
     color-scheme: dark;
   }
   @media (prefers-color-scheme: light) {
@@ -122,8 +123,10 @@
   .chip { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 9px; border-radius: 999px;
     background: color-mix(in srgb, var(--c) 16%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
     font-weight: 700; font-size: 15px; }
-  .chip i { width: 28px; height: 28px; border-radius: 9px; background: var(--c); display: grid; place-items: center;
-    color: #fff; font: 800 10px/1 Unbounded, sans-serif; font-style: normal; }
+  .chip img { width: 28px; height: 28px; flex: none; }
+  /* Значок CS2 — как в приложении: надпись жирным курсивом на тёмно-синем. */
+  .chip i.cs2 { width: 28px; height: 28px; flex: none; border-radius: 7.3px; background: var(--cs2); display: grid; place-items: center;
+    color: #fff; font: italic 900 11.2px/1 Roboto, sans-serif; letter-spacing: -.3px; }
 
   /* Разделы */
   section { padding: 90px 0 0; }
@@ -281,13 +284,13 @@
 
   <div class="wrap games reveal">
     <div class="chips">
-      <span class="chip" style="--c:var(--cs16)"><i>1.6</i>CS 1.6</span>
-      <span class="chip" style="--c:var(--cs2)"><i>CS2</i>CS2</span>
-      <span class="chip" style="--c:var(--iccup)"><i>IC</i>iCCup</span>
-      <span class="chip" style="--c:var(--dota)"><i>D2</i>Dota 2</span>
-      <span class="chip" style="--c:var(--ps)"><i>PS</i>PlayStation</span>
-      <span class="chip" style="--c:var(--tt)"><i>TT</i><span lang="uz">Stol tennisi</span><span lang="ru">Пинг-понг</span></span>
-      <span class="chip" style="--c:var(--bil)"><i>8</i><span lang="uz">Bilyard</span><span lang="ru">Бильярд</span></span>
+      <span class="chip" style="--c:var(--cs16)"><img draggable="false" src="img/games/cs16.png" alt="" width="28" height="28">CS 1.6</span>
+      <span class="chip" style="--c:var(--cs2)"><i class="cs2">CS2</i>CS2</span>
+      <span class="chip" style="--c:var(--iccup)"><img draggable="false" src="img/games/iccup.png" alt="" width="28" height="28">iCCup</span>
+      <span class="chip" style="--c:var(--dota)"><img draggable="false" src="img/games/dota2.png" alt="" width="28" height="28">Dota 2</span>
+      <span class="chip" style="--c:var(--ps)"><img draggable="false" src="img/games/eaFc.png" alt="" width="28" height="28">PlayStation</span>
+      <span class="chip" style="--c:var(--tt)"><img draggable="false" src="img/games/tableTennis.png" alt="" width="28" height="28"><span lang="uz">Stol tennisi</span><span lang="ru">Пинг-понг</span></span>
+      <span class="chip" style="--c:var(--bil)"><img draggable="false" src="img/games/billiards.png" alt="" width="28" height="28"><span lang="uz">Bilyard</span><span lang="ru">Бильярд</span></span>
     </div>
   </div>
 
