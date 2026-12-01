@@ -54,6 +54,9 @@
   html[data-lang="ru"] [lang="uz"], html[data-lang="uz"] [lang="ru"] { display: none !important; }
   a { color: inherit; }
   img { display: block; max-width: 100%; }
+  /* Скриншоты нельзя «утащить» мышкой: иначе при нажатии появляется их полупрозрачная копия. */
+  .phone, .phone img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .phone img { pointer-events: none; }
   .wrap { width: min(1140px, 100% - 32px); margin-inline: auto; }
 
   /* Фон: мягкие пятна света */
@@ -217,7 +220,7 @@
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Gomi">
-      <img src="img/icon.png" alt="" width="34" height="34">
+      <img draggable="false" src="img/icon.png" alt="" width="34" height="34">
       <span class="word">Gomi?!</span>
     </a>
     <nav>
@@ -237,8 +240,8 @@
   <div class="wrap hero">
     <div class="reveal">
       <span class="eyebrow"><b></b>
-        <span lang="uz">Toshkent klublarida oʻyinlar har kuni</span>
-        <span lang="ru">Игры в клубах Ташкента каждый день</span>
+        <span lang="uz">Oʻzbekiston klublarida oʻyinlar har kuni</span>
+        <span lang="ru">Игры в клубах Узбекистана каждый день</span>
       </span>
       <h1>
         <span lang="uz">Klubda oʻyin uchun jamoa — <em>bir bosishda</em></span>
@@ -270,9 +273,9 @@
     </div>
 
     <div class="phones reveal" aria-hidden="true">
-      <div class="phone l"><img src="img/event_uz.jpg" lang="uz" alt="" loading="lazy" width="640" height="1391"><img src="img/event.jpg" lang="ru" alt="" loading="lazy" width="640" height="1391"></div>
-      <div class="phone r"><img src="img/clubs_uz.jpg" lang="uz" alt="" loading="lazy" width="640" height="1391"><img src="img/clubs.jpg" lang="ru" alt="" loading="lazy" width="640" height="1391"></div>
-      <div class="phone c"><img src="img/games_uz.jpg" lang="uz" alt="" width="640" height="1391"><img src="img/games.jpg" lang="ru" alt="" width="640" height="1391"></div>
+      <div class="phone l"><img draggable="false" src="img/event_uz.jpg" lang="uz" alt="" loading="lazy" width="640" height="1391"><img draggable="false" src="img/event.jpg" lang="ru" alt="" loading="lazy" width="640" height="1391"></div>
+      <div class="phone r"><img draggable="false" src="img/clubs_uz.jpg" lang="uz" alt="" loading="lazy" width="640" height="1391"><img draggable="false" src="img/clubs.jpg" lang="ru" alt="" loading="lazy" width="640" height="1391"></div>
+      <div class="phone c"><img draggable="false" src="img/games_uz.jpg" lang="uz" alt="" width="640" height="1391"><img draggable="false" src="img/games.jpg" lang="ru" alt="" width="640" height="1391"></div>
     </div>
   </div>
 
@@ -384,7 +387,7 @@
             </a>
           </div>
         </div>
-        <div class="phone" aria-hidden="true"><img src="img/clubs_uz.jpg" lang="uz" alt="" loading="lazy" width="640" height="1391"><img src="img/clubs.jpg" lang="ru" alt="" loading="lazy" width="640" height="1391"></div>
+        <div class="phone" aria-hidden="true"><img draggable="false" src="img/clubs_uz.jpg" lang="uz" alt="" loading="lazy" width="640" height="1391"><img draggable="false" src="img/clubs.jpg" lang="ru" alt="" loading="lazy" width="640" height="1391"></div>
       </div>
     </div>
   </section>
@@ -403,8 +406,8 @@
         </details>
         <details>
           <summary><span lang="uz">Qaysi shaharlarda ishlaydi?</span><span lang="ru">В каких городах работает?</span></summary>
-          <p><span lang="uz">Hozir Toshkentda. Yangi klublar va shaharlar qoʻshilib bormoqda.</span>
-             <span lang="ru">Сейчас в Ташкенте. Новые клубы и города добавляются.</span></p>
+          <p><span lang="uz">Oʻzbekiston shaharlarida. Ilovada oʻz shahringizni tanlang — yangi klublar va shaharlar qoʻshilib bormoqda.</span>
+             <span lang="ru">В городах Узбекистана. Выберите свой город в приложении — новые клубы и города добавляются.</span></p>
         </details>
         <details>
           <summary><span lang="uz">Qanday kiriladi?</span><span lang="ru">Как войти?</span></summary>
@@ -440,7 +443,7 @@
 
 <footer>
   <div class="wrap foot">
-    <a class="logo" href="#top"><img src="img/icon.png" alt="" width="28" height="28"><span class="word" style="font-size:18px">Gomi?!</span></a>
+    <a class="logo" href="#top"><img draggable="false" src="img/icon.png" alt="" width="28" height="28"><span class="word" style="font-size:18px">Gomi?!</span></a>
     <nav>
       <a href="privacy/"><span lang="uz">Maxfiylik siyosati</span><span lang="ru">Политика конфиденциальности</span></a>
       <a href="terms/"><span lang="uz">Foydalanish shartlari</span><span lang="ru">Условия использования</span></a>
