@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="uz" data-lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gomi — klublar uchun</title>
+<meta name="description" content="Gomiʼni oʻrnating va klubingizni ulang. Установите Gomi и подключите свой клуб.">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:title" content="Gomi для клубов">
+<meta property="og:description" content="Установите Gomi и подключите свой клуб за пару минут.">
+<meta property="og:image" content="https://gomiapp.uz/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1115; --surface: #171a21; --surface2: #1f232c; --line: #2a2f3a;
+    --text: #e8e9ee; --muted: #9aa0ae; --accent: #7c6fe0; --accent2: #a597ff; --pink: #e56aa8; --green: #3dbe8b;
+    --card: rgba(23, 26, 33, .78); --glow: rgba(124, 111, 224, .35);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f5f5f8; --surface: #fff; --surface2: #ececf2; --line: #dadbe3;
+      --text: #15171c; --muted: #5f6472; --accent: #6a5cd6; --accent2: #5b4cc9;
+      --card: rgba(255, 255, 255, .85); --glow: rgba(124, 111, 224, .2);
+      color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Manrope, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: -20% -10% auto; height: 70vh; z-index: -1; pointer-events: none;
+    background: radial-gradient(50% 60% at 30% 30%, var(--glow), transparent 70%), radial-gradient(40% 50% at 80% 20%, rgba(229,106,168,.16), transparent 70%); }
+  html[data-lang="ru"] [lang="uz"], html[data-lang="uz"] [lang="ru"] { display: none !important; }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(880px, 100% - 32px); margin-inline: auto; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+  .logo img { width: 34px; height: 34px; border-radius: 10px; }
+  .word { font: 800 21px/1 Unbounded, sans-serif; color: var(--accent2); letter-spacing: -.02em; }
+  .lang { display: flex; padding: 3px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--line); }
+  .lang button { all: unset; cursor: pointer; padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 13px; color: var(--muted); }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  h1 { font: 800 clamp(30px, 5vw, 46px)/1.1 Unbounded, sans-serif; letter-spacing: -.03em; margin: 26px 0 12px; }
+  h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent2), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 620px; }
+  h2 { font: 700 clamp(22px, 3vw, 28px)/1.2 Unbounded, sans-serif; letter-spacing: -.02em; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+
+  .card { border-radius: 24px; background: var(--card); border: 1px solid var(--line); padding: 26px; }
+  section { margin-top: 22px; }
+
+  /* QR для встречи */
+  .qr { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
+  .qrbox { background: #fff; padding: 14px; border-radius: 20px; width: 212px; height: 212px; display: grid; place-items: center; }
+  .qrbox canvas, .qrbox img { width: 184px !important; height: 184px !important; }
+  .qr .url { font: 700 20px/1.2 Unbounded, sans-serif; color: var(--accent2); margin: 6px 0 0; word-break: break-all; }
+
+  /* Установка */
+  .platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .plat { position: relative; }
+  .plat.here { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 16px 40px rgba(124,111,224,.25); }
+  .plat .tag { display: none; position: absolute; top: -11px; right: 18px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; }
+  .plat.here .tag { display: block; }
+  .plat h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 20px; }
+  .plat h3 svg { width: 24px; height: 24px; }
+  ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: s; }
+  ol.steps > li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  ol.steps > li::before { counter-increment: s; content: counter(s); width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+    font: 800 14px/1 Unbounded, sans-serif; color: #fff; background: linear-gradient(135deg, var(--accent), var(--pink)); }
+  ol.steps p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 15px;
+    text-decoration: none; background: linear-gradient(135deg, var(--accent), #9a6ff0); color: #fff; }
+  .btn.ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--line); }
+  .btn.off { opacity: .55; pointer-events: none; }
+  .soon { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 10px; background: var(--surface2); color: var(--muted); font-size: 14px; font-weight: 600; }
+
+  /* Подключение клуба */
+  .path { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; font-weight: 700; font-size: 14.5px; }
+  .path b { padding: 3px 10px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--line); font-weight: 700; }
+  .code { white-space: nowrap; font: 700 15px/1 ui-monospace, Menlo, monospace; padding: 3px 8px; border-radius: 7px; background: var(--surface2); border: 1px dashed var(--accent); }
+
+  .then { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .then div { padding: 18px; border-radius: 18px; background: var(--surface2); }
+  .then b { display: block; margin-bottom: 4px; }
+  .then span { color: var(--muted); font-size: 14.5px; }
+
+  footer { margin: 34px 0 40px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 720px) {
+    .qr { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .platforms, .then { grid-template-columns: 1fr; }
+    .card { padding: 20px; }
+  }
+
+  /* Печать: белый лист, без фона и лишнего */
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --surface2: #f1f1f5; --line: #ccc; --text: #111; --muted: #444; --card: #fff; --accent2: #5b4cc9; }
+    body::before, .lang { display: none; }
+    .card { break-inside: avoid; }
+    .btn { display: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 11px; color: #555; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../"><img src="../img/icon.png" alt="" width="34" height="34"><span class="word">Gomi?!</span></a>
+    <div class="lang" role="group" aria-label="Til / Язык">
+      <button type="button" data-set="uz" aria-pressed="true">UZ</button>
+      <button type="button" data-set="ru" aria-pressed="false">RU</button>
+    </div>
+  </header>
+
+  <h1><span lang="uz">Klubingizni <em>Gomi</em>ga ulang</span><span lang="ru">Подключите клуб к <em>Gomi</em></span></h1>
+  <p class="lead">
+    <span lang="uz">Ilovani oʻrnating, klubni roʻyxatdan oʻtkazing — oʻyinchilar oʻzlari yoziladi, siz faqat kelganlarni belgilaysiz.</span>
+    <span lang="ru">Установите приложение и зарегистрируйте клуб — игроки записываются сами, вам остаётся отмечать пришедших.</span>
+  </p>
+
+  <div class="card qr">
+    <div class="qrbox" id="qr" aria-label="QR"></div>
+    <div>
+      <h2><span lang="uz">Kamerani QR-kodga qarating</span><span lang="ru">Наведите камеру на QR-код</span></h2>
+      <p class="sub" style="margin:0"><span lang="uz">Telefonda shu sahifa ochiladi — oʻrnatish va ulash bosqichlari bilan.</span>
+        <span lang="ru">На телефоне откроется эта страница — с установкой и подключением клуба.</span></p>
+      <p class="url">gomiapp.uz/club</p>
+    </div>
+  </div>
+
+  <section>
+    <h2><span lang="uz">1. Ilovani oʻrnating</span><span lang="ru">1. Установите приложение</span></h2>
+    <p class="sub"><span lang="uz">Gomi hozir test rejimida — doʻkonlarga tez orada chiqadi.</span><span lang="ru">Gomi сейчас в тестовом режиме — в магазинах появится скоро.</span></p>
+    <div class="platforms">
+      <div class="card plat" id="ios">
+        <span class="tag"><span lang="uz">Sizning telefoningiz</span><span lang="ru">Ваш телефон</span></span>
+        <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>iPhone</h3>
+        <ol class="steps">
+          <li><div><b><span lang="uz">TestFlightʼni oʻrnating</span><span lang="ru">Установите TestFlight</span></b>
+            <p><span lang="uz">Appleʼning test versiyalar uchun rasmiy ilovasi, bepul.</span><span lang="ru">Официальное приложение Apple для тестовых версий, бесплатно.</span></p>
+            <a class="btn ghost" href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener">App Store → TestFlight</a></div></li>
+          <li><div><b><span lang="uz">Taklifni oching</span><span lang="ru">Откройте приглашение</span></b>
+            <p><span lang="uz">«Qabul qilish» → «Oʻrnatish» ni bosing.</span><span lang="ru">Нажмите «Принять» → «Установить».</span></p>
+            <a class="btn" id="tf" href="#" target="_blank" rel="noopener"><span lang="uz">Gomiʼni TestFlightʼda ochish</span><span lang="ru">Открыть Gomi в TestFlight</span></a>
+            <span class="soon" id="tf-soon" hidden><span lang="uz">Havola tez orada</span><span lang="ru">Ссылка скоро появится</span></span></div></li>
+        </ol>
+      </div>
+      <div class="card plat" id="android">
+        <span class="tag"><span lang="uz">Sizning telefoningiz</span><span lang="ru">Ваш телефон</span></span>
+        <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.7-9.7L3.6 2.3zm10.8 10.8 2.6 2.6-11.5 6.5 8.9-9.1zm0-2.2L5.5 1.8 17 8.3l-2.6 2.6zm3.9-1.9 3 1.7c.9.5.9 1.3 0 1.8l-3 1.7-2.9-2.6 2.9-2.6z"/></svg>Android</h3>
+        <ol class="steps">
+          <li><div><b><span lang="uz">Guruhga qoʻshiling</span><span lang="ru">Вступите в группу</span></b>
+            <p><span lang="uz">Telefondagi Google akkaunti bilan.</span><span lang="ru">С тем Google-аккаунтом, что на телефоне.</span></p>
+            <a class="btn ghost" href="https://groups.google.com/g/gomi-testers" target="_blank" rel="noopener">Google Groups</a></div></li>
+          <li><div><b><span lang="uz">«Testerga aylanish»ni bosing</span><span lang="ru">Нажмите «Стать тестировщиком»</span></b>
+            <a class="btn ghost" href="https://play.google.com/apps/testing/uz.gomi.app" target="_blank" rel="noopener"><span lang="uz">Test sahifasi</span><span lang="ru">Страница теста</span></a></div></li>
+          <li><div><b><span lang="uz">Google Playʼdan oʻrnating</span><span lang="ru">Установите из Google Play</span></b>
+            <a class="btn" href="https://play.google.com/store/apps/details?id=uz.gomi.app" target="_blank" rel="noopener">Google Play → Gomi</a></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span lang="uz">2. Klubni ulang</span><span lang="ru">2. Подключите клуб</span></h2>
+    <p class="sub"><span lang="uz">Bir necha daqiqa vaqt oladi.</span><span lang="ru">Займёт пару минут.</span></p>
+    <ol class="steps">
+      <li><div><b><span lang="uz">Telegram orqali kiring</span><span lang="ru">Войдите через Telegram</span></b>
+        <p><span lang="uz">Bir bosishda. Telegram orqali yozuvlar haqida xabarlar keladi.</span><span lang="ru">В одно нажатие. Через Telegram будут приходить сообщения о записях.</span></p></div></li>
+      <li><div><b><span lang="uz">Klubni roʻyxatdan oʻtkazing</span><span lang="ru">Зарегистрируйте клуб</span></b>
+        <div class="path"><b>Profil</b>→<b>Klub egasimisiz? Uni Gomiga ulang</b></div>
+        <p lang="uz">Nomi, manzil, oʻyinlar va narxlarni kiriting.</p>
+        <div class="path" lang="ru"><b>Профиль</b>→<b>Вы владелец клуба? Подключите его к Gomi</b></div>
+        <p lang="ru">Укажите название, адрес, игры и цены.</p></div></li>
+      <li><div><b><span lang="uz">Taklif kodini kiriting</span><span lang="ru">Введите код приглашения</span></b>
+        <p><span lang="uz">«Menda taklif kodi bor» → <span class="code">GOMI-XXXXXX</span>. Kod bilan klub tekshiruvsiz darhol oʻyinchilarga koʻrinadi. Kodni uchrashuvda beramiz.</span>
+          <span lang="ru">«У меня есть код приглашения» → <span class="code">GOMI-XXXXXX</span>. С кодом клуб сразу виден игрокам, без проверки. Код выдаём на встрече.</span></p></div></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span lang="uz">3. Keyin nima?</span><span lang="ru">3. Что дальше</span></h2>
+    <div class="then" style="margin-top:16px">
+      <div><b><span lang="uz">Oʻyinlar va jadval</span><span lang="ru">Игры и расписание</span></b>
+        <span><span lang="uz">Bitta oʻyin yoki har hafta takrorlanadigan jadval yarating.</span><span lang="ru">Создайте игру или расписание, которое повторяется каждую неделю.</span></span></div>
+      <div><b><span lang="uz">QR orqali kelish</span><span lang="ru">Отметка по QR</span></b>
+        <span><span lang="uz">Klub QR-kodini chop eting — oʻyinchilar kelganda uni skanerlaydi.</span><span lang="ru">Распечатайте QR-код клуба — игроки сканируют его, когда приходят.</span></span></div>
+      <div><b><span lang="uz">Smena administratorlari</span><span lang="ru">Администраторы смен</span></b>
+        <span><span lang="uz">Xodimlarga alohida kirish bering — ular kelganlarni belgilaydi.</span><span lang="ru">Дайте сотрудникам отдельный доступ — они отмечают пришедших.</span></span></div>
+    </div>
+  </section>
+
+  <footer>
+    <span><span lang="uz">Savollar:</span><span lang="ru">Вопросы:</span> <a href="mailto:support@gomiapp.uz">support@gomiapp.uz</a></span>
+    <span><a href="../"><span lang="uz">Bosh sahifa</span><span lang="ru">Главная</span></a> · <a href="../privacy/"><span lang="uz">Maxfiylik</span><span lang="ru">Конфиденциальность</span></a> · <a href="../terms/"><span lang="uz">Shartlar</span><span lang="ru">Условия</span></a></span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  (function () {
+    // Публичная ссылка TestFlight. Пока пусто — на кнопке «Ссылка скоро появится».
+    var TESTFLIGHT = '';
+
+    var root = document.documentElement;
+    var titles = { uz: 'Gomi — klublar uchun', ru: 'Gomi — для клубов' };
+    function setLang(l) {
+      root.dataset.lang = l; root.lang = l; document.title = titles[l];
+      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+      try { localStorage.setItem('gomi-lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('gomi-lang'); } catch (e) {}
+    var nav = (navigator.language || '').toLowerCase();
+    setLang(saved === 'ru' || saved === 'uz' ? saved : (nav.indexOf('ru') === 0 ? 'ru' : 'uz'));
+    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+
+    // Кнопка TestFlight.
+    var tf = document.getElementById('tf');
+    if (TESTFLIGHT) { tf.href = TESTFLIGHT; } else { tf.hidden = true; document.getElementById('tf-soon').hidden = false; }
+
+    // Подсветить блок под телефон посетителя.
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    var android = /Android/.test(ua);
+    if (ios || android) {
+      var mine = document.getElementById(ios ? 'ios' : 'android');
+      mine.classList.add('here');
+      mine.parentNode.insertBefore(mine, mine.parentNode.firstChild);
+    }
+
+    // QR на эту страницу.
+    try {
+      new QRCode(document.getElementById('qr'), { text: 'https://gomiapp.uz/club/', width: 184, height: 184,
+        colorDark: '#15171c', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    } catch (e) { document.getElementById('qr').textContent = 'gomiapp.uz/club'; }
+  })();
+</script>
+</body>
+</html>
