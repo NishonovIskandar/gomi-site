@@ -93,12 +93,20 @@
   .then b { display: block; margin-bottom: 4px; }
   .then span { color: var(--muted); font-size: 14.5px; }
 
+  /* Видео-инструкция */
+  .video { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: center; margin-bottom: 22px; }
+  .video video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: #0f1115; border: 1px solid var(--line); display: block; }
+  .video ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+  .video li + li { margin-top: 4px; }
+
   footer { margin: 34px 0 40px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; }
   footer a { text-decoration: none; }
   footer a:hover { color: var(--text); }
 
   @media (max-width: 720px) {
     .qr { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .video { grid-template-columns: 1fr; }
+    .video video { width: min(100%, 340px); margin-inline: auto; }
     .platforms, .then { grid-template-columns: 1fr; }
     .card { padding: 20px; }
   }
@@ -106,7 +114,7 @@
   /* Печать: белый лист, без фона и лишнего */
   @media print {
     :root { --bg: #fff; --surface: #fff; --surface2: #f1f1f5; --line: #ccc; --text: #111; --muted: #444; --card: #fff; --accent2: #5b4cc9; }
-    body::before, .lang { display: none; }
+    body::before, .lang, .video { display: none; }
     .card { break-inside: avoid; }
     .btn { display: none; }
     a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 11px; color: #555; word-break: break-all; }
@@ -128,6 +136,31 @@
     <span lang="uz">Ilovani oʻrnating, klubni roʻyxatdan oʻtkazing — oʻyinchilar oʻzlari yoziladi, siz faqat kelganlarni belgilaysiz.</span>
     <span lang="ru">Установите приложение и зарегистрируйте клуб — игроки записываются сами, вам остаётся отмечать пришедших.</span>
   </p>
+
+  <div class="card video">
+    <video lang="uz" controls playsinline preload="none" poster="video/club-uz.jpg" width="720" height="1280">
+      <source src="video/club-uz.mp4" type="video/mp4">
+    </video>
+    <video lang="ru" controls playsinline preload="none" poster="video/club-ru.jpg" width="720" height="1280">
+      <source src="video/club-ru.mp4" type="video/mp4">
+    </video>
+    <div>
+      <h2><span lang="uz">3 daqiqalik video-qoʻllanma</span><span lang="ru">Видео-инструкция за 3 минуты</span></h2>
+      <p class="sub" style="margin:0"><span lang="uz">Klub Gomiʼda qanday ishlashini koʻring:</span><span lang="ru">Посмотрите, как клуб работает в Gomi:</span></p>
+      <ul lang="uz">
+        <li>klubni ulash;</li>
+        <li>oʻyinlar va haftalik jadval;</li>
+        <li>kelganlarni QR orqali belgilash;</li>
+        <li>administratorlar va klub statistikasi.</li>
+      </ul>
+      <ul lang="ru">
+        <li>подключение клуба;</li>
+        <li>игры и расписание на неделю;</li>
+        <li>отметка пришедших по QR;</li>
+        <li>администраторы и статистика клуба.</li>
+      </ul>
+    </div>
+  </div>
 
   <div class="card qr">
     <div class="qrbox" id="qr" aria-label="QR"></div>
@@ -225,6 +258,8 @@
     var titles = { uz: 'Gomi — klublar uchun', ru: 'Gomi — для клубов' };
     function setLang(l) {
       root.dataset.lang = l; root.lang = l; document.title = titles[l];
+      // Видео другого языка скрывается — не даём ему играть за кадром.
+      document.querySelectorAll('video').forEach(function (v) { v.pause(); });
       document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
       try { localStorage.setItem('gomi-lang', l); } catch (e) {}
     }
