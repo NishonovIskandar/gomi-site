@@ -20,6 +20,18 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Gomi — kompyuter, PlayStation, bilyard va ping-pong klublarida oʻyinlar.">
 
+  <!-- Защита от встраивания в чужой сайт (кликджекинг). GitHub Pages не даёт
+       задать заголовок X-Frame-Options, поэтому: страница скрыта, пока не
+       ясно, что она открыта сама по себе, а не внутри чужой рамки. -->
+  <style id="gomi-frame-guard">html { display: none !important; }</style>
+  <script>
+    if (window.self === window.top) {
+      document.getElementById('gomi-frame-guard').remove();
+    } else {
+      try { window.top.location = window.self.location.href; } catch (e) {}
+    }
+  </script>
+
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
