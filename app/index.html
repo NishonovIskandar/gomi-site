@@ -43,8 +43,107 @@
 
   <title>Gomi</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Экран загрузки: логотип и полоска видны сразу, пока скачивается само
+       приложение (на медленном интернете это 10-20 секунд). Всё нарисовано
+       прямо здесь, без отдельных файлов. Знак повторяет GomiMarkPainter
+       (lib/widgets/gomi_logo.dart), цвета - lib/theme/app_theme.dart. -->
+  <style>
+    html, body { margin: 0; background: #0F1115; }
+    html.light, html.light body { background: #F5F5F8; }
+    #gomi-loading {
+      position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+      background: #0F1115; color: #E8E9EE; text-align: center;
+      font: 15px/1.4 -apple-system, system-ui, Roboto, "Segoe UI", sans-serif;
+      transition: opacity .25s;
+    }
+    html.light #gomi-loading { background: #F5F5F8; color: #15171C; }
+    #gomi-loading svg { width: 96px; height: 96px; margin-bottom: 32px; }
+    html.light #gomi-loading .dot { fill: #15171C; }
+    #gomi-loading .bar {
+      width: 160px; height: 4px; margin: 0 0 20px; border-radius: 2px;
+      overflow: hidden; background: rgba(124, 111, 224, .25);
+    }
+    #gomi-loading .bar i {
+      display: block; width: 40%; height: 100%; border-radius: 2px; background: #7C6FE0;
+      animation: gomi-slide 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes gomi-slide { from { transform: translateX(0); } to { transform: translateX(150%); } }
+    @media (prefers-reduced-motion: reduce) {
+      #gomi-loading .bar i { width: 100%; animation: none; }
+    }
+    #gomi-loading p { margin: 0; min-height: 42px; max-width: 320px; color: #9AA0AE; }
+    html.light #gomi-loading p { color: #5F6472; }
+    #gomi-loading button {
+      margin-top: 12px; padding: 12px 24px; border: 0; border-radius: 14px;
+      background: #7C6FE0; color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+    }
+    #gomi-loading [hidden] { display: none; }
+  </style>
 </head>
 <body>
+  <div id="gomi-loading" role="status">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="gomi-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+          <stop stop-color="#A79BFF"/><stop offset="1" stop-color="#6C5CE0"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#gomi-g)" stroke-width="13.5" stroke-linecap="round">
+        <path d="M93.25 50A43.25 43.25 0 1 1 77.57 16.68"/>
+        <path d="M93.25 50L50 50.001"/>
+      </g>
+      <circle cx="50" cy="50" r="12.8" fill="#fff" class="dot"/>
+    </svg>
+    <div class="bar"><i></i></div>
+    <p id="gomi-loading-text"></p>
+    <button id="gomi-loading-retry" type="button" hidden></button>
+  </div>
+  <script>
+    (function () {
+      // Язык и тема - те, что человек выбрал в приложении (shared_preferences).
+      function saved(key) {
+        try { return JSON.parse(localStorage.getItem('flutter.' + key)); } catch (e) { return null; }
+      }
+      var ru = saved('gomi_locale') === 'ru';
+      if (saved('gomi_theme') === 'light') document.documentElement.classList.add('light');
+      document.documentElement.lang = ru ? 'ru' : 'uz';
+
+      var box = document.getElementById('gomi-loading');
+      var text = document.getElementById('gomi-loading-text');
+      var retry = document.getElementById('gomi-loading-retry');
+      text.textContent = ru ? 'Загружаем Gomi…' : 'Gomi yuklanmoqda…';
+      retry.textContent = ru ? 'Повторить' : 'Qayta urinish';
+      retry.onclick = function () { location.reload(); };
+
+      var slow = setTimeout(function () {
+        text.textContent = ru
+          ? 'Первая загрузка может занять до минуты. Потом будет быстрее.'
+          : 'Birinchi yuklash bir daqiqagacha choʻzilishi mumkin. Keyin tezroq boʻladi.';
+      }, 6000);
+
+      // Файл приложения не скачался (пропал интернет) - кнопка вместо вечной полоски.
+      function failed(e) {
+        if (!e.target || e.target.tagName !== 'SCRIPT') return;
+        clearTimeout(slow);
+        box.querySelector('.bar').hidden = true;
+        text.textContent = ru
+          ? 'Не удалось загрузить. Проверьте интернет и попробуйте снова.'
+          : 'Yuklab boʻlmadi. Internetni tekshirib, qayta urinib koʻring.';
+        retry.hidden = false;
+      }
+      window.addEventListener('error', failed, true);
+
+      // Приложение нарисовало первый кадр - убираем экран загрузки.
+      window.addEventListener('flutter-first-frame', function () {
+        clearTimeout(slow);
+        window.removeEventListener('error', failed, true);
+        box.style.opacity = '0';
+        setTimeout(function () { box.remove(); }, 300);
+      }, { once: true });
+    })();
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
