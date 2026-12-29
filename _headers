@@ -11,3 +11,7 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# iPhone читает этот файл без расширения, поэтому тип указываем сами.
+/.well-known/apple-app-site-association
+  Content-Type: application/json

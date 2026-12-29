@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["N73NTWRSDL.uz.gomi.mobile"],
+        "components": [{ "/": "/g/*", "comment": "Страница игры из «Поделиться»" }]
+      }
+    ]
+  }
+}

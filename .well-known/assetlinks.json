@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "uz.gomi.app",
+      "sha256_cert_fingerprints": [
+        "A0:BF:4F:E1:12:72:4F:BA:C0:25:3B:B4:6C:3C:70:AB:64:06:95:D7:F8:7A:9B:7F:31:5A:ED:AC:54:86:2C:F5",
+        "F4:9A:6B:49:71:7F:76:6F:35:46:51:C2:32:A0:72:FF:62:79:E2:52:0B:D7:50:71:07:E7:83:CA:82:10:73:E6"
+      ]
+    }
+  }
+]
