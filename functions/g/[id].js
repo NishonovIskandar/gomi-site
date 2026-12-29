@@ -2,7 +2,8 @@
 //
 //  * есть приложение (1.0.5 и новее) — телефон откроет игру сразу в нём, и
 //    эта страница не понадобится (см. /.well-known/);
-//  * нет приложения — здесь видно, что за игра, и можно записаться в браузере
+//  * телефон без приложения (или со старым) — сразу App Store или Google Play;
+//  * компьютер — здесь видно, что за игра, и можно записаться в браузере
 //    (/app/?game=<id>) или скачать Gomi;
 //  * Telegram и другие берут отсюда заголовок и текст превью.
 //
@@ -10,11 +11,11 @@
 // Данные отдаёт функция базы gomi_public_event (миграция 20261229000000).
 // База не ответила — страница всё равно показывает кнопки, только без деталей.
 
+import { APP_STORE, GOOGLE_PLAY, redirect, storeFor } from '../get.js';
+
 const SUPABASE_URL = 'https://zzpsbseeswvquzruzibr.supabase.co';
 // Открытый ключ — тот же, что внутри приложения и веб-версии. Не секрет.
 const SUPABASE_KEY = 'sb_publishable_rQzWzd26V-yOj3rGRofwZA_6M3BJdWp';
-const APP_STORE = 'https://apps.apple.com/uz/app/id6839177429';
-const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=uz.gomi.app';
 
 const T = {
   uz: {
@@ -36,8 +37,6 @@ const T = {
     join: 'Brauzerda yozilish',
     see: 'Oʻyinni koʻrish',
     others: 'Boshqa oʻyinlar',
-    openApp: 'Ilovada ochish',
-    install: 'Gomi ilovasini yuklab olish',
     preview: 'Gomi orqali yoziling',
   },
   ru: {
@@ -63,8 +62,6 @@ const T = {
     join: 'Записаться в браузере',
     see: 'Посмотреть игру',
     others: 'Другие игры',
-    openApp: 'Открыть в приложении',
-    install: 'Скачать приложение Gomi',
     preview: 'Записывайся в Gomi',
   },
 };
@@ -118,28 +115,17 @@ function describe(event, lang) {
   };
 }
 
-function page(id, lang, event, userAgent) {
+function page(id, lang, event) {
   const t = T[lang];
   const d = describe(event, lang);
   const active = d.state === 'open' || d.state === 'full';
   const url = `https://gomiapp.uz/g/${id}`;
   const webApp = active ? `/app/?game=${id}` : '/app/';
-  const android = /Android/i.test(userAgent);
-  const ios = /iPhone|iPad|iPod/i.test(userAgent);
 
   const button = (href, label, primary) =>
     `<a class="btn${primary ? ' primary' : ''}" href="${esc(href)}">${esc(label)}</a>`;
   const buttons = [button(webApp, !active ? t.others : d.state === 'full' ? t.see : t.join, true)];
-  if (android) {
-    // Приложение стоит — откроет игру в нём, нет (или старое) — Google Play.
-    buttons.push(active
-      ? button(`intent://gomiapp.uz/g/${id}#Intent;scheme=https;package=uz.gomi.app;S.browser_fallback_url=${encodeURIComponent(GOOGLE_PLAY)};end`, t.openApp)
-      : button(GOOGLE_PLAY, t.install));
-  } else if (ios) {
-    buttons.push(button(APP_STORE, t.install));
-  } else {
-    buttons.push(`<div class="stores">${button(APP_STORE, 'App Store')}${button(GOOGLE_PLAY, 'Google Play')}</div>`);
-  }
+  buttons.push(`<div class="stores">${button(APP_STORE, 'App Store')}${button(GOOGLE_PLAY, 'Google Play')}</div>`);
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -204,9 +190,13 @@ export async function onRequestGet({ request, params, next }) {
   const id = String(params.id).toLowerCase();
   // Не похоже на id игры — обычная страница «нет такой страницы».
   if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) return next();
+  // Приложение перехватывает ссылку раньше сайта. Дошла сюда с телефона —
+  // значит, приложения нет: отправляем в магазин.
+  const store = storeFor(request.headers.get('User-Agent') ?? '');
+  if (store) return redirect(store);
   const lang = new URL(request.url).searchParams.has('ru') ? 'ru' : 'uz';
   const event = await loadEvent(id);
-  return new Response(page(id, lang, event, request.headers.get('User-Agent') ?? ''), {
+  return new Response(page(id, lang, event), {
     status: event === null ? 404 : 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
