@@ -19,7 +19,7 @@ const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=uz.gomi.app';
 const T = {
   uz: {
     activity: { cs16: 'CS 1.6', cs2: 'CS 2', iccup: 'iCCup', dota2: 'Dota 2', eaFc: 'PlayStation', tableTennis: 'Ping-pong', billiards: 'Bilyard' },
-    format: { fiveVsFive: '5 ga 5', oneVsOne: '1 ga 1', twoVsTwo: '2 ga 2', tournament8: '8 kishilik turnir' },
+    format: { fiveVsFive: '5 ga 5', oneVsOne: '1 ga 1', twoVsTwo: '2 ga 2', tournament4: '4 kishilik turnir', tournament8: '8 kishilik turnir' },
     unit: { pc: 'soat · kompyuter', console: 'soat · pristavka', table: 'soat · stol' },
     months: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'],
     days: ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'],
@@ -42,7 +42,7 @@ const T = {
   },
   ru: {
     activity: { cs16: 'CS 1.6', cs2: 'CS 2', iccup: 'iCCup', dota2: 'Dota 2', eaFc: 'PlayStation', tableTennis: 'Пинг-понг', billiards: 'Бильярд' },
-    format: { fiveVsFive: '5 на 5', oneVsOne: '1 на 1', twoVsTwo: '2 на 2', tournament8: 'Турнир на 8' },
+    format: { fiveVsFive: '5 на 5', oneVsOne: '1 на 1', twoVsTwo: '2 на 2', tournament4: 'Турнир на 4', tournament8: 'Турнир на 8' },
     unit: { pc: 'час за ПК', console: 'час за приставку', table: 'час за стол' },
     months: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
     days: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'],
